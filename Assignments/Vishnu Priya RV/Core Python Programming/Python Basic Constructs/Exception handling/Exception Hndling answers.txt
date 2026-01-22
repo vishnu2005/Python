@@ -1,0 +1,147 @@
+Problem 1: Payroll Divider:
+
+bonus=int(input("enter the bonus amount:"))
+count=int(input("enter employee count:"))
+
+try:
+    ans=bonus/count
+    print(ans)
+except ZeroDivisionError:
+    print("0.0")
+    print("Employee count can't be zero!")
+finally:
+    print("Bye")
+-------------------------------------------------------
+Problem 2: User Input Validator:
+
+def get_age(age):
+    age=int(age)
+    return age
+
+age=input("enter age:")
+try:
+    ans=get_age(age)
+    print(ans)
+except ValueError:
+    print(-1)
+--------------------------------------------------------
+Problem 3: Safe List Access:
+
+def get_item(ls,n):
+    return ls[n]
+
+ls=list(map(int,input("enter the list of elements separated by space:").split()))
+ind=int(input("enter the index:"))
+
+try:
+    ans=get_item(ls,ind)
+    print(ans)
+except IndexError:
+    print(None)
+-------------------------------------------------------------
+Problem 4: File Reader with Cleanup:
+
+def read_config(filename):
+    f=open(f"{filename}")
+    print(f.read())
+
+filename=input("enter the filename:")
+try:
+    read_config(filename)
+except FileNotFoundError:
+    print("Not Found")
+finally:
+    print("Check Done")
+-----------------------------------------------------------------
+Problem 5: Multi-Error Calculator:
+
+a=input("enter a:")
+b=input("enter b:")
+
+try:
+    a=int(a)
+    b=int(b)
+    ans=a/b
+except ZeroDivisionError:
+    print("Can't divide by zero!")
+except ValueError:
+    print("Invalid value entered")
+-------------------------------------------------------------
+Problem 6: Validated Division:
+
+num=int(input("enter num:"))
+den=int(input("enter den:"))
+
+try:
+    ans=num/den
+except ZeroDivisionError:
+    print(0)
+else:
+    print("Success:",ans)
+finally:
+    print("Log closed")
+-----------------------------------------------------------
+Problem 7: Custom Validation Exception:
+
+class InvalidAgeError(Exception):
+    pass
+
+def validate_age(age):
+    if(age<18 or age>100):
+        raise InvalidAgeError("Invalid age entered")
+    else:
+        print("Valid")
+
+age=int(input("enter age:"))
+try:
+    validate_age(age)
+except InvalidAgeError:
+    print("InvalidAgeError occurred")
+    
+-----------------------------------------------------------
+Problem 8: Recursive Error Propagator:
+
+import os
+
+def scan_files(path, depth=0):
+    try:
+        files = os.listdir(path)
+        if depth < 3:
+            for file in files:
+                file_path = os.path.join(path, file)
+                if os.path.isdir(file_path):
+                    scan_files(file_path, depth + 1)
+    except FileNotFoundError:
+        raise
+    except RecursionError:
+        print("Recursion limit reached")
+
+try:
+    scan_files("nonexistent", 1)
+except FileNotFoundError:
+    print("Path not found")
+----------------------------------------------------------
+Problem 9: Dynamic Exception Router:
+
+def value_error_handler(value):
+    return f"Handled ValueError: {value}"
+
+def type_error_handler(value):
+    return f"Handled TypeError: {value}"
+
+def handle_error(error_type, value):
+    handlers = {
+        "ValueError": value_error_handler,
+        "TypeError": type_error_handler
+    }
+    try:
+        handler = handlers[error_type]
+        result = handler(value)
+        return result
+    except KeyError:
+        return "Unknown"
+    finally:
+        print("Error logged")
+
+output = handle_error("ValueError", "bad")
+print(output)
